@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>饺哥游戏</title>
+  <title>哥饺哥游戏</title>
 <style>
 html,body{
 margin: 0px;
@@ -67,6 +67,8 @@ top: 0px;
 left: 0px;
 flex-direction: column;
 height: 100vh;
+overflow-y: auto;
+
 }
 
 .pa{
@@ -75,7 +77,6 @@ color: #ffffff
 
 .boxbflex{
 display: flex;
-
 }
 
 .pqian{
@@ -83,7 +84,7 @@ background-color: #ffffff;
 color: #000000;
 width: 90px;
 height: 39px;
-margin-top: 1px;
+margin-top: 0px;
 Text-align:center;
 font-size: 25px;
 margin-bottom: 0px;
@@ -95,10 +96,71 @@ height: 40px;
 margin-bottom: 0px;
 }
 
+#jcsu{
+background-color: #ffffff;
+width: 50px;
+height: 20px;
+position: absolute;
+z-index: 15;
+font-size: 10px;
+text-align: center;
+}
+
 #tise1{
 color: red;
 margin-top: 0px;
 font-size: 15px;
+}
+
+.qianbazi{
+width: 100vw;
+justify-content: center;
+}
+
+
+.qianab{
+font-size: 25px;
+width: 150px;
+height: 90px;
+background-color: #ffffff;
+text-align: center;
+font-size: 50px;
+line-height: 90px;
+border-radius: 10px;
+margin-bottom: 10px;
+}
+
+.input1{
+margin-bottom: 10px;
+}
+
+.buttkaisi{
+height: 30px;
+}
+
+.bali4{
+color: #ffffff;
+}
+
+.kapian{
+width: 70px;
+height: 150px;
+background-color: pink;
+border-radius: 10px;
+font-size: 50px;
+text-align: center;
+line-height: 140px;
+}
+
+.kapian.biankan{
+border: 3px solid #ffffff;
+box-sizing: border-box;
+border-radius: 10px;
+}
+
+.cohezi{
+display: flex;
+justify-content: space-around
 }
 
 </style>
@@ -109,7 +171,7 @@ font-size: 15px;
 </div>
 
 <div class="box">
-<h1 class="h1a">饺哥游戏
+<h1 class="h1a">哥饺哥游戏
 </h1>
 <button class="go" >开始游戏
 </button>
@@ -119,19 +181,57 @@ font-size: 15px;
 
 <div id="bajng2">
 
+<!--jc币-->
+<div id="jcsu">
+</div>
+
+
+  
 <h1 class="pa">下饺子🥟</h1>
 
+<div class="boxbflex qianbazi">  
+<div class="qianab">--</div>
+</div>
+
+<div>
+<p class="bali4">请选择一个卡片</p>
+<div class="cohezi">
+
+<div class="kapian">1</div>
+<div class="kapian">2</div>
+<div class="kapian">3</div>
+<div class="kapian">4</div>
+
+</div>
+</div>
+
+
+<!--表单价-->
+<form>
+
+  <input class="input1" type="text" placeholder="输入你想投注的jc数量" >
+
+
+
+</form>
+
+<!--倍率-->
+<div>
+<p class="bali4">选择倍率(不选择默认为1)</p>
 <div class="boxbflex">
 <button class="butt2">-
 </button>
-
-<p class="pqian">--</p>
-
+<p class="pqian">--
+</p>
 <button class="butt2">+
 </button>
 </div>
 <p id="tise1"></p>
+</div>
 
+
+<button class="buttkaisi">开始☠️☠️☠️
+</button>
 
 
 
@@ -147,45 +247,128 @@ let buttgo = document.getElementsByClassName("go")[0];
 let buttjia = document.getElementsByClassName("butt2")[0];
 let buttjian = document.getElementsByClassName("butt2")[1];
 let pqian = document.getElementsByClassName("pqian")[0];
+let input1 = document.getElementsByClassName("input1")[0];
+let buttkaisi = document.getElementsByClassName("buttkaisi")[0];
+let kapian1 = document.getElementsByClassName("kapian")[0];
+let kapian2 = document.getElementsByClassName("kapian")[1];
+let kapian3 = document.getElementsByClassName("kapian")[2];
+let kapian4 = document.getElementsByClassName("kapian")[3];
 
   
   
 let bajng2 = document.getElementById("bajng2");
 let tise1 = document.getElementById("tise1");
+let jcsu = document.getElementById("jcsu");
 
 
 let bali = 0
 let bali0 = "--"
+const jcbi = "jc币"
+let jcbisu = "100"
+let kapianp = 0
 
-
+jcsu.innerText =  jcbi+":"+jcbisu;
 
 buttgo.onclick = function () {
 bajng2.classList.toggle("kai");
 }
 
+//抽奖卡牌
+kapian1.onclick = () => {
+qiabian();kapianp = 1;
+kapian1.classList.add("biankan");
+};
+kapian2.onclick = () => {
+qiabian();kapianp = 2;
+kapian2.classList.add("biankan");
+};
+kapian3.onclick = () => {
+qiabian();kapianp = 3;
+kapian3.classList.add("biankan");
+};
+kapian4.onclick = () => {
+qiabian();kapianp = 4;
+kapian4.classList.add("biankan");
+};
+
+
 
 //抽奖倍率
 buttjia.onclick = function () {
-if (bali <= 0) {
+if (bali == 0) {
 pqian.innerHTML = bali0;
-tise1.innerText = "最小倍率为1"
+tise1.innerText = "最小倍率为1";
+setTimeout(()=>{
+tise1.innerText = "";
+},2000)
 } else {
 bali--;
 pqian.innerHTML = bali;
 };}
 
-
 buttjian.onclick = ()=> {
 if (bali >= 50) {
-tise1.innerHTML = "最大倍率为50"  
+tise1.innerHTML = "最大倍率为50";
+setTimeout(()=>{
+tise1.innerText = "";
+},2000)
 } else {
 bali++;
-pqian.innerText = bali
+pqian.innerText = bali;
+};}
+
+buttkaisi.onclick = () => {
+let inputa1 = Number(input1.value);
+let inputa1abc = input1.value;
+let jcbisunum = Number(jcbisu);
+let kapiii = kapian1.classList.contains("biankan") ||
+             kapian2.classList.contains("biankan") ||
+             kapian3.classList.contains("biankan") ||
+             kapian4.classList.contains("biankan");
+
+if (!kapiii) {
+alert("请选择一个卡片");
+return
 }
+
+if (inputa1abc == "") {
+alert("请输入投助的jc数");
+return
+}
+if (isNaN(inputa1)) {
+alert("请输入纯数字");
+return
+}if (jcbisunum <= inputa1) {
+alert("你想投入的jc大于你拥有的jc");
+return
+}if (inputa1 <= 0) {
+alert("请输入大于零，又小于或等于你拥的jc数");
+return
+}
+
+let seiji = Math.floor(Math.random() * 4) + 1;
+
+if (seiji == kapianp) {
+alert("恭喜你选中了中确的卡牌");
+} else {
+alert("很抱歉你选错了")  
 }
 
 
+};
 
+
+
+
+
+
+
+function qiabian(params) {
+kapian1.classList.remove("biankan");
+kapian2.classList.remove("biankan");
+kapian3.classList.remove("biankan");
+kapian4.classList.remove("biankan");
+}
 
 
   
