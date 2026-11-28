@@ -14,7 +14,7 @@ overflow-x: hidden;
 #bajng{
 height: 100vh;
 width: 100vw;
-background-image: linear-gradient(to bottom, #000000, #001a18,#00514b,#00ad9f);
+background-image: linear-gradient(to bottom, #000000, #002a28,#00514b,#00ad9f);
 position: fixed;
 z-index: -1;
 }
@@ -56,7 +56,7 @@ display: none;
 }
   
 #bajng2.kai{
-background-image: linear-gradient(to bottom, #000000, #001a18,#00514b,#00ad9f);
+background-image: linear-gradient(to bottom, #000000, #002c28,#00514b,#00ad9f);
 background-color: #ffffff;
 position: fixed;
 z-index: 10;
@@ -98,12 +98,13 @@ margin-bottom: 0px;
 
 #jcsu{
 background-color: #ffffff;
-width: 50px;
-height: 20px;
 position: absolute;
-z-index: 15;
+width: auto;
+height: 20px;
 font-size: 10px;
 text-align: center;
+padding-left: 5px;
+padding-right: 5px;
 }
 
 #tise1{
@@ -163,6 +164,11 @@ display: flex;
 justify-content: space-around
 }
 
+.butthome{
+margin-top: 20px;
+
+}
+
 </style>
 </head>
 <body>
@@ -175,18 +181,22 @@ justify-content: space-around
 </h1>
 <button class="go" >开始游戏
 </button>
+<a style="margin-top: 0px;" href="https://b23.tv/EokrWxU">制作</a>
 </div>
 
+  
 <!--抽奖-->
 
 <div id="bajng2">
 
 <!--jc币-->
-<div id="jcsu">
+<div>
+<div id="jcsu"></div>
+<!--返回主页-->
+<button class="butthome">返回主页
+</button>
 </div>
 
-
-  
 <h1 class="pa">下饺子🥟</h1>
 
 <div class="boxbflex qianbazi">  
@@ -244,6 +254,8 @@ justify-content: space-around
 
 <script>
 let buttgo = document.getElementsByClassName("go")[0];
+let butthome = document.getElementsByClassName("butthome")[0];
+let qianab = document.getElementsByClassName("qianab")[0];
 let buttjia = document.getElementsByClassName("butt2")[0];
 let buttjian = document.getElementsByClassName("butt2")[1];
 let pqian = document.getElementsByClassName("pqian")[0];
@@ -263,11 +275,11 @@ let jcsu = document.getElementById("jcsu");
 
 let bali = 0
 let bali0 = "--"
-const jcbi = "jc币"
+const jcbi = "jc币:"
 let jcbisu = "100"
 let kapianp = 0
 
-jcsu.innerText =  jcbi+":"+jcbisu;
+jcsu.innerText =  jcbi+jcbisu;
 
 buttgo.onclick = function () {
 bajng2.classList.toggle("kai");
@@ -291,6 +303,12 @@ qiabian();kapianp = 4;
 kapian4.classList.add("biankan");
 };
 
+//返回home
+butthome.onclick = ()=> {
+bajng2.classList.toggle("kai");
+}
+
+
 
 
 //抽奖倍率
@@ -306,6 +324,8 @@ bali--;
 pqian.innerHTML = bali;
 };}
 
+
+//抽奖
 buttjian.onclick = ()=> {
 if (bali >= 50) {
 tise1.innerHTML = "最大倍率为50";
@@ -319,7 +339,7 @@ pqian.innerText = bali;
 
 buttkaisi.onclick = () => {
 let inputa1 = Number(input1.value);
-let inputa1abc = input1.value;
+let inputa1abc = input1.value.trim();
 let jcbisunum = Number(jcbisu);
 let kapiii = kapian1.classList.contains("biankan") ||
              kapian2.classList.contains("biankan") ||
@@ -330,7 +350,6 @@ if (!kapiii) {
 alert("请选择一个卡片");
 return
 }
-
 if (inputa1abc == "") {
 alert("请输入投助的jc数");
 return
@@ -338,7 +357,7 @@ return
 if (isNaN(inputa1)) {
 alert("请输入纯数字");
 return
-}if (jcbisunum <= inputa1) {
+}if (jcbisunum < inputa1) {
 alert("你想投入的jc大于你拥有的jc");
 return
 }if (inputa1 <= 0) {
@@ -346,23 +365,45 @@ alert("请输入大于零，又小于或等于你拥的jc数");
 return
 }
 
+if (bali == 0) {
+bali = 1;
+};
+
 let seiji = Math.floor(Math.random() * 4) + 1;
+let seijiko = inputa1 * bali;
+
+qianab.innerText = seiji;
 
 if (seiji == kapianp) {
-alert("恭喜你选中了中确的卡牌");
+jcbisu2 = Number(jcbisu);
+jcbisu =  jcbisu2 + seijiko;
+jcsu.innerText = jcbi + jcbisu;
+alert("恭喜你选中了正确的卡牌，你的jc币增加了"+seijiko);
+nojs();
+return
 } else {
-alert("很抱歉你选错了")  
+jcbisu2 = Number(jcbisu);
+jcbisu = jcbisu2 - seijiko;
+jcsu.innerText = jcbi + jcbisu;
+alert("很抱歉你选错了，你的jc币减少了"+seijiko);
+nojs();
+return
 }
-
 
 };
 
 
+function nojs(params) {
+jcbissuu = Number(jcbisu);
+setTimeout(()=>{
+if (jcbissuu <= 0) {
+alert("你的饺子馅被饺哥吃掉完了/n(请重启游戏，重新开始)")
+};},1000)
+};
 
 
 
-
-
+//消除边框
 function qiabian(params) {
 kapian1.classList.remove("biankan");
 kapian2.classList.remove("biankan");
