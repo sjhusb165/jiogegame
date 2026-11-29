@@ -214,6 +214,14 @@ left: 0px;
 top: 0px;
 }
 
+#dentixin{
+position: absolute;
+z-index:6;
+left: 0px; 
+top: 0px;
+color: #ffffff;
+}
+
 </style>
 </head>
 <body>
@@ -238,6 +246,7 @@ top: 0px;
 <div class="box">
 <button id="buttgojk">登录
 </button>
+<p id="dentixin"></p>
 <h1 class="h1a">哥饺哥游戏
 </h1>
 <button class="go" >开始游戏
@@ -339,6 +348,7 @@ let jcsu = document.getElementById("jcsu");
 let buttgojk = document.getElementById("buttgojk");
 let butthttp = document.getElementById("butthttp");
 let fromme = document.getElementById("fromme");
+let dentixin = document.getElementById("dentixin");
 
 
 let bali = 0
@@ -346,6 +356,11 @@ let bali0 = "--"
 const jcbi = "jc币:"
 let jcbisu = "100"
 let kapianp = 0
+
+//身份识别码
+let onlyma = null;
+
+
 
 jcsu.innerText =  jcbi+jcbisu;
 
@@ -451,10 +466,22 @@ qianab.innerText = seiji;
 
 if (seiji == kapianp) {
 jcbisu2 = Number(jcbisu);
-jcbisu =  jcbisu2 + seijiko;
+jcbisu =  jcbisu2 + seijiko;  
 jcsu.innerText = jcbi + jcbisu;
 alert("恭喜你选中了正确的卡牌，你的jc币增加了"+seijiko);
 nojs();
+
+  //更新jc
+fetch("https://gegeme.luo712.top/denlu",{
+method: "POST",    
+headers: { "Content-Type": "application/json" },
+body : JSON.stringify({
+whyhomea:"/bianjc",
+code:onlyma,
+newjc:jcbisu
+})
+});
+
 return
 } else {
 jcbisu2 = Number(jcbisu);
@@ -462,9 +489,20 @@ jcbisu = jcbisu2 - seijiko;
 jcsu.innerText = jcbi + jcbisu;
 alert("很抱歉你选错了，你的jc币减少了"+seijiko);
 nojs();
+
+//更新jc
+fetch("https://gegeme.luo712.top/denlu",{
+method: "POST",    
+headers: { "Content-Type": "application/json" },
+body : JSON.stringify({
+whyhomea:"/bianjc",
+code:onlyma,
+newjc:jcbisu
+})
+});
+
 return
 }
-
 };
 
 
@@ -489,10 +527,12 @@ kapian4.classList.remove("biankan");
 //登录验证请求及赋值
 butthttp.onclick = (e)=>{
 e.preventDefault();
+butthttp.disabled = true;
 let xiomaus = document.querySelector('.inputgo').value.trim();
 
 if (!xiomaus) {
 alert("请输入登录校验码");
+butthttp.disabled = false;
 return
 };
 
@@ -508,12 +548,17 @@ body:JSON.stringify({xioyima: xiomaus})
 .then(res => res.json())
 .then(data => {
 let msg = data.message;
-  
+let uuserp = data.usersuo;
+
 if (data.success == false) {
 fromme.innerText = msg;
 inputgo.value = "";
+butthttp.disabled = false;
 } else {
-fromme.innerHTML = msg
+fromme.innerHTML = msg;
+onlyma = uuserp;
+butthttp.disabled = false;
+dentixin.innerHTML = "用户:"+onlyma+"你好";
 setTimeout(()=>{
 heyan.classList.toggle("gorig");
 },1000);
@@ -521,6 +566,7 @@ return;}
 })
 .catch(err => {
 fromme.innerText = "网络错误，请检查网络或稍后重试" + msg;
+butthttp.disabled = false;
 });  
   
 ;}
