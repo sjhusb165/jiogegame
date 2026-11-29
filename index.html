@@ -549,6 +549,7 @@ body:JSON.stringify({xioyima: xiomaus})
 .then(data => {
 let msg = data.message;
 let uuserp = data.usersuo;
+let jckk = data.jcbisu;
 
 if (data.success == false) {
 fromme.innerText = msg;
@@ -559,6 +560,8 @@ fromme.innerHTML = msg;
 onlyma = uuserp;
 butthttp.disabled = false;
 dentixin.innerHTML = "用户:"+onlyma+"你好";
+jcbisu = jckk;
+jcsu.innerText = jcbi + jcbisu;
 setTimeout(()=>{
 heyan.classList.toggle("gorig");
 },1000);
