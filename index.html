@@ -166,17 +166,78 @@ justify-content: space-around
 
 .butthome{
 margin-top: 20px;
+}
 
+.heyan{
+position: absolute;
+width: 100vw;
+height: 100vh;
+background-color: #141414a7;
+z-index: 5;
+display: flex;
+justify-content: center;
+align-items: center;
+margin: 0px;
+transform: translateX(-100vh);
+}
+
+.heyan.gorig{
+transform: translateX(0px);
+}
+
+#forma{
+background-image: url(luo登录.png);
+width: 400px;
+height: 160px;
+background-size: 100% 100%;
+overflow: hidden;
+margin: 5px;
+display: flex;
+flex-direction: column;
+padding: 5px;
+border-radius: 10px
+}
+
+.inputgo{
+width:110px;
+}
+
+#butthttp{
+width: 100px;
+margin-top: 10px;
+}
+
+#buttgojk{
+position: absolute;
+z-index:6;
+left: 0px; 
+top: 0px;
 }
 
 </style>
 </head>
 <body>
 
+<!--身份校验-->
+<div class="heyan">
+<form id="forma">
+<span>输入识别码进行登录
+</span>
+<input type="text" name="xioma" placeholder="请输入12位识别码" class="inputgo">
+<button id="butthttp">校验识别码
+</button>
+<p id="fromme">
+</p>
+</form>
+</div>
+
 <div id="bajng">
 </div>
 
+<!--登录-->
 <div class="box">
+<button id="buttgojk">登录
+</button>
 <h1 class="h1a">哥饺哥游戏
 </h1>
 <button class="go" >开始游戏
@@ -257,8 +318,10 @@ margin-top: 20px;
 <script>
 let buttgo = document.getElementsByClassName("go")[0];
 let butthome = document.getElementsByClassName("butthome")[0];
+let inputgo = document.getElementsByClassName("inputgo")[0];
 let qianab = document.getElementsByClassName("qianab")[0];
 let buttjia = document.getElementsByClassName("butt2")[0];
+let heyan = document.getElementsByClassName("heyan")[0];
 let buttjian = document.getElementsByClassName("butt2")[1];
 let pqian = document.getElementsByClassName("pqian")[0];
 let input1 = document.getElementsByClassName("input1")[0];
@@ -273,6 +336,9 @@ let kapian4 = document.getElementsByClassName("kapian")[3];
 let bajng2 = document.getElementById("bajng2");
 let tise1 = document.getElementById("tise1");
 let jcsu = document.getElementById("jcsu");
+let buttgojk = document.getElementById("buttgojk");
+let butthttp = document.getElementById("butthttp");
+let fromme = document.getElementById("fromme");
 
 
 let bali = 0
@@ -310,8 +376,15 @@ butthome.onclick = ()=> {
 bajng2.classList.toggle("kai");
 }
 
+//打开登录
+buttgojk.onclick = () => {
+heyan.classList.toggle("gorig")
+};
 
 
+
+
+  
 
 //抽奖倍率
 buttjia.onclick = function () {
@@ -399,7 +472,7 @@ function nojs(params) {
 jcbissuu = Number(jcbisu);
 setTimeout(()=>{
 if (jcbissuu <= 0) {
-alert("你的饺子全都下完了(请重启游戏，重新开始)")
+alert("你的饺子全都下完了(请重启游戏，重新开始或向管理员重置jc币)")
 };},1000)
 };
 
@@ -413,6 +486,44 @@ kapian3.classList.remove("biankan");
 kapian4.classList.remove("biankan");
 }
 
+//登录验证请求及赋值
+butthttp.onclick = (e)=>{
+e.preventDefault();
+let xiomaus = document.querySelector('.inputgo').value.trim();
+
+if (!xiomaus) {
+alert("请输入登录校验码");
+return
+};
+
+fromme.innerText = "正在校验中请等待";
+
+fetch("https://gegeme.luo712.top/denlu", {
+method:"POST",
+headers: {
+  "Content-Type": "application/json"
+},
+body:JSON.stringify({xioyima: xiomaus})
+})
+.then(res => res.json())
+.then(data => {
+let msg = data.message;
+  
+if (data.success == false) {
+fromme.innerText = msg;
+inputgo.value = "";
+} else {
+fromme.innerHTML = msg
+setTimeout(()=>{
+heyan.classList.toggle("gorig");
+},1000);
+return;}
+})
+.catch(err => {
+fromme.innerText = "网络错误，请检查网络或稍后重试" + msg;
+});  
+  
+;}
 
   
 </script>
