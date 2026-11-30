@@ -51,6 +51,7 @@ justify-content: center;
   width: 200px;
 }
 
+
 #bajng2{
 display: none;
 }
@@ -195,7 +196,7 @@ margin: 5px;
 display: flex;
 flex-direction: column;
 padding: 5px;
-border-radius: 10px
+border-radius: 10px;
 }
 
 .inputgo{
@@ -221,6 +222,119 @@ left: 0px;
 top: 0px;
 color: #ffffff;
 }
+
+.shandian{
+position: absolute;
+width: 100vw;
+height: 100vh;
+background-image: linear-gradient(to bottom, #000000, #002c28,#00514b,#00ad9f);
+z-index: 15;
+display: flex;
+margin: 0px;
+top: 0px;
+overflow-y: auto;
+transform: translateX(-100vh);
+}
+
+.shandian.shango{
+transform: translateX(0px);
+}
+
+.butthome2{
+position: absolute;
+top: 0px;
+left: 0px;
+}
+
+#shanjc{
+position: absolute;
+top: 0px;
+right: 0px;
+background-color: #ffffff;
+height: 20px;
+width: auto;
+padding-left: 5px;
+padding-right: 5px;
+font-size: 10px;
+z-index: 999;
+color: #000000;
+display: block;
+}
+
+.shanbox{
+height: 200px;
+width: 100vw;
+display: flex;
+
+}
+
+.shanimg {
+width: 150px;
+height: 90px;
+margin-top: 30px;
+margin-left: 5px;
+margin-right: 5px;
+border-radius: 5px;
+}
+
+.shanp{
+color: #ffffff;
+margin-top: 0px;
+margin-left: 5px;
+margin-right: 5px;
+margin-bottom: 0px;
+}
+
+.shanbutt{
+margin-top: 0px;
+margin-left: 5px;
+margin-right: 5px;
+}
+
+.lllpian{
+position: absolute;
+width: 100vw;
+height: 100vh;
+background-color: #141414a7;
+z-index: 10;
+display: flex;
+justify-content: center;
+align-items: center;
+margin: 0px;
+top: 0px;
+transform: translateX(-100vw);
+}
+
+.lllpian.nolll{
+transform: translateX(0px);
+}
+
+.mingimg{
+background-image: url(luo登录.png);
+width: 400px;
+height: 160px;
+background-size: 100% 100%;
+overflow: hidden;
+margin: 5px;
+display: flex;
+flex-direction: column;
+padding: 5px;
+border-radius: 10px;
+}
+
+
+
+
+
+.mingpa{
+margin-top: 2px;
+margin-bottom: 0px;
+}
+
+#noming{
+width: 100px;
+}
+
 
 </style>
 </head>
@@ -251,13 +365,43 @@ color: #ffffff;
 </h1>
 <button class="go" >开始游戏
 </button>
-<a style="margin-top: 0px;" href="mailto:luolog712@luo712.top">制作</a>
+<button class="go">商店
+</button>
+<a style="margin-top: 0px;" href="#" id="minpian">作者</a>
 <a style="margin-top: 0px;" href="mailto:luolog712@luo712.top">联系制作者创建账号</a>
 <p>此游戏后端仅有账号金币记录功能</p>
-
 </div>
 
-  
+<!--作者名片-->
+<div class="lllpian">
+<div class="mingimg">
+<p class="mingpa">作者名片</p>
+<p class="mingpa">作者邮箱:<br> luolog712@luo712.top</p>
+<a href="mailto:luolog712@luo712.top" style="color: #000000">点击跳转邮箱联系作者</a>
+<button id="noming">关闭名片
+</button>  
+</div>
+</div>
+
+<!--商店-->
+<div class="shandian">
+<button class="butthome2">返回主页
+</button>
+<div id="shanjc">6767
+</div>
+
+<!--商品一-->
+<div id="shanbox">
+<div>
+<img src="大兔子.png" class="shanimg">
+<p class="shanp">精美超绝小视频(300jc)
+</p>
+<button class="shanbutt">使用300jc购买
+</button>
+</div>
+</div>
+</div>
+
 <!--抽奖-->
 
 <div id="bajng2">
@@ -327,14 +471,20 @@ color: #ffffff;
 
 <script>
 let buttgo = document.getElementsByClassName("go")[0];
+let buttgo2 = document.getElementsByClassName("go")[1];
 let butthome = document.getElementsByClassName("butthome")[0];
+let shandian = document.getElementsByClassName("shandian")[0];
+let butthome2 = document.getElementsByClassName("butthome2")[0];
 let inputgo = document.getElementsByClassName("inputgo")[0];
 let qianab = document.getElementsByClassName("qianab")[0];
+let shanbutt = document.getElementsByClassName("shanbutt")[0];
 let buttjia = document.getElementsByClassName("butt2")[0];
 let heyan = document.getElementsByClassName("heyan")[0];
 let buttjian = document.getElementsByClassName("butt2")[1];
 let pqian = document.getElementsByClassName("pqian")[0];
 let input1 = document.getElementsByClassName("input1")[0];
+let lllpian = document.getElementsByClassName("lllpian")[0];
+let mingimg = document.getElementsByClassName("mingimg")[0];
 let buttkaisi = document.getElementsByClassName("buttkaisi")[0];
 let kapian1 = document.getElementsByClassName("kapian")[0];
 let kapian2 = document.getElementsByClassName("kapian")[1];
@@ -350,7 +500,9 @@ let buttgojk = document.getElementById("buttgojk");
 let butthttp = document.getElementById("butthttp");
 let fromme = document.getElementById("fromme");
 let dentixin = document.getElementById("dentixin");
-
+let shanjc = document.getElementById("shanjc");
+let minpian = document.getElementById("minpian");
+let noming = document.getElementById("noming");
 
 let bali = 0
 let bali0 = "--"
@@ -387,7 +539,7 @@ qiabian();kapianp = 4;
 kapian4.classList.add("biankan");
 };
 
-//返回home
+//返回home退出猜牌
 butthome.onclick = ()=> {
 bajng2.classList.toggle("kai");
 }
@@ -397,7 +549,34 @@ buttgojk.onclick = () => {
 heyan.classList.toggle("gorig")
 };
 
+//退出商店
+butthome2.onclick = ()=>{
+shandian.classList.toggle("shango") 
+}
 
+//作者名片
+minpian.onclick = ()=>{
+lllpian.classList.toggle("nolll")
+};
+
+//退出名片
+noming.onclick = () => {
+lllpian.classList.toggle("nolll")
+}
+
+
+
+
+//打开商店
+buttgo2.onclick = ()=>{
+if (onlyma == null) {
+alert("请先登录");
+return;
+} else {
+shandian.classList.toggle("shango");
+shanjc.innerHTML = jcbi + jcbisu;
+}
+}
 
 
   
@@ -501,7 +680,6 @@ code:onlyma,
 newjc:jcbisu
 })
 });
-
 return
 }
 };
@@ -572,8 +750,38 @@ return;}
 fromme.innerText = "网络错误，请检查网络或稍后重试" + msg;
 butthttp.disabled = false;
 });  
-  
 ;}
+
+
+//商品一购买
+shanbutt.onclick = ()=> {
+shanbutt.disabled = true;
+let klo =Number(jcbisu);
+if (klo < 300) {
+alert("你的jc币不够");
+shanbutt.disabled = false;
+return;
+} else {
+let klkl = klo - 300 ;
+jcbisu = klkl;
+fetch("https://gegeme.luo712.top/denlu",{
+method: "POST",    
+headers: { "Content-Type": "application/json" },
+body : JSON.stringify({
+whyhomea:"/bianjc",
+code:onlyma,
+newjc:klkl
+})
+});
+alert("已扣除300jc兑换商品id:1")
+shanjc.innerText = jcbi + jcbisu;
+jcsu.innerText = jcbi + jcbisu;
+window.location.href = "https://b23.tv/JJHDlOV"
+};}
+
+
+
+
 
   
 </script>
