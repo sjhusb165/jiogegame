@@ -322,10 +322,6 @@ padding: 5px;
 border-radius: 10px;
 }
 
-
-
-
-
 .mingpa{
 margin-top: 2px;
 margin-bottom: 0px;
@@ -334,6 +330,94 @@ margin-bottom: 0px;
 #noming{
 width: 100px;
 }
+
+.gowhy{
+display: none;
+}
+
+.gowhy.goi{
+background-image: linear-gradient(to bottom, #000000, #002c28,#00514b,#00ad9f);
+background-color: #ffffff;
+position: fixed;
+z-index: 10;
+height: 100vh;
+width: 100vw;
+display: flex;
+top: 0px;
+left: 0px;
+flex-direction: column;
+height: 100vh;
+overflow-y: auto;
+}
+
+.buttnoy{
+position: absolute;
+top: 0px;
+left: 0px;
+}
+
+/*一坨按钮的css*/
+.butta{
+color: #66ccff;
+flex-direction: column;
+justify-content: space-between;
+overflow: hidden;
+position: relative;
+height:45px;
+width: 150px;
+display: flex;
+transition:.5s;
+justify-content: center;
+align-items: center;
+-webkit-box-reflect: below 1px linear-gradient(transparent,#0005);
+}
+
+.butta::before{
+content: "";
+position: absolute;
+top: 0px;
+left: 0px;
+width: 20px;
+height: 20px;
+border-top: 2px solid #66ccff;
+border-left: 2px solid #66ccff;
+transition:.2s;
+}
+.butta::after{
+content: "";
+position: absolute;
+bottom: 0px;
+right: 0px;
+width: 20px;
+height: 20px;
+border-bottom: 2px solid #66ccff;
+border-right: 2px solid #66ccff;
+transition: .2s;
+}
+
+.butta:active::after,.butta:active::before{
+height: 100%;
+width: 100%;
+}
+
+.butta:active{
+background-color: #66ccff;
+color: #000000;
+box-shadow: 0 0 70px #66ccff
+}
+/*一坨结束*/
+
+.buttaab{
+align-items: center;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+padding-top: 70%;
+gap: 40px;
+height: 100vh;
+width: 100vw;
+}
+
 
 
 </style>
@@ -370,6 +454,23 @@ width: 100px;
 <a style="margin-top: 0px;" href="#" id="minpian">作者</a>
 <a style="margin-top: 0px;" href="mailto:luolog712@luo712.top">联系制作者创建账号</a>
 <p>此游戏后端仅有账号金币记录功能</p>
+</div>
+
+<!--开始游戏引导页-->
+<div class="gowhy">
+<button class="buttnoy">返回主页
+</button>
+<p style="color: #ffffff">123156789</p>
+
+<div class="buttaab">
+<div class="butta">大老虎
+</div>
+<div class="butta">猜卡牌
+</div>
+<div class="butta">阿里云DNS
+</div>
+</div>
+
 </div>
 
 <!--作者名片-->
@@ -474,6 +575,7 @@ let buttgo = document.getElementsByClassName("go")[0];
 let buttgo2 = document.getElementsByClassName("go")[1];
 let butthome = document.getElementsByClassName("butthome")[0];
 let shandian = document.getElementsByClassName("shandian")[0];
+let buttnoy = document.getElementsByClassName("buttnoy")[0];
 let butthome2 = document.getElementsByClassName("butthome2")[0];
 let inputgo = document.getElementsByClassName("inputgo")[0];
 let qianab = document.getElementsByClassName("qianab")[0];
@@ -484,9 +586,13 @@ let buttjian = document.getElementsByClassName("butt2")[1];
 let pqian = document.getElementsByClassName("pqian")[0];
 let input1 = document.getElementsByClassName("input1")[0];
 let lllpian = document.getElementsByClassName("lllpian")[0];
+let gowhy = document.getElementsByClassName("gowhy")[0];
 let mingimg = document.getElementsByClassName("mingimg")[0];
 let buttkaisi = document.getElementsByClassName("buttkaisi")[0];
 let kapian1 = document.getElementsByClassName("kapian")[0];
+let butta1 = document.getElementsByClassName("butta")[0];
+let butta2 = document.getElementsByClassName("butta")[1];
+let butta3 = document.getElementsByClassName("butta")[2];
 let kapian2 = document.getElementsByClassName("kapian")[1];
 let kapian3 = document.getElementsByClassName("kapian")[2];
 let kapian4 = document.getElementsByClassName("kapian")[3];
@@ -509,17 +615,30 @@ let bali0 = "--"
 const jcbi = "jc币:"
 let jcbisu = "100"
 let kapianp = 0
+let jisa01b = 0
+let timeb = null
 
 //身份识别码
 let onlyma = null;
 
-
-
+//jc币显示
 jcsu.innerText =  jcbi+jcbisu;
 
+//去开始引导页
 buttgo.onclick = function () {
-bajng2.classList.toggle("kai");
+gowhy.classList.toggle("goi");
 }
+
+//强制关闭引导页
+function duany(params) {
+gowhy.classList.remove("goi");
+}
+
+buttnoy.addEventListener("click",()=>{
+duany();
+});
+
+
 
 //抽奖卡牌
 kapian1.onclick = () => {
@@ -541,26 +660,31 @@ kapian4.classList.add("biankan");
 
 //返回home退出猜牌
 butthome.onclick = ()=> {
+duany();
 bajng2.classList.toggle("kai");
 }
 
 //打开登录
 buttgojk.onclick = () => {
+duany();
 heyan.classList.toggle("gorig")
 };
 
 //退出商店
 butthome2.onclick = ()=>{
+duany();
 shandian.classList.toggle("shango") 
 }
 
 //作者名片
 minpian.onclick = ()=>{
+duany();
 lllpian.classList.toggle("nolll")
 };
 
 //退出名片
 noming.onclick = () => {
+duany();
 lllpian.classList.toggle("nolll")
 }
 
@@ -569,6 +693,7 @@ lllpian.classList.toggle("nolll")
 
 //打开商店
 buttgo2.onclick = ()=>{
+duany();
 if (onlyma == null) {
 alert("请先登录");
 return;
@@ -779,8 +904,60 @@ jcsu.innerText = jcbi + jcbisu;
 window.location.href = "https://www.bilibili.com/video/BV1GJ411x7h7"
 };}
 
+//一坨按钮的js
+
+butta1.onpointerdown = function () {
+timeb = setInterval(()=> {
+jisa01b++
+},100)
+};
+//按钮点击判定1
+butta1.onpointerup = function () {
+if (jisa01b >= 3) {
+clearInterval(timeb);
+jisa01b = 0;
+window.location.href="https://space.bilibili.com/36081646";
+} else {
+clearInterval(timeb);
+jisa01b = 0;
+};}
+
+butta2.onpointerdown = function () {
+timeb = setInterval(()=> {
+jisa01b++
+},100)
+};
+
+//按钮点击判定2
+butta2.onpointerup = function () {
+if (jisa01b >= 3) {
+clearInterval(timeb);
+jisa01b = 0;
+bajng2.classList.toggle("kai");
+duany();
+
+} else {
+clearInterval(timeb);
+jisa01b = 0;
+};}
 
 
+butta3.onpointerdown = function () {
+timeb = setInterval(()=> {
+jisa01b++
+},100)
+};
+//按钮点击判定3
+butta3.onpointerup = function () {
+if (jisa01b >= 3) {
+clearInterval(timeb);
+jisa01b = 0;
+window.location.href = "https://www.alidns.com/";
+duany();
+} else {
+clearInterval(timeb);
+jisa01b = 0;
+};}
 
 
   
