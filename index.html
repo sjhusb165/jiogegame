@@ -256,7 +256,7 @@ width: auto;
 padding-left: 5px;
 padding-right: 5px;
 font-size: 10px;
-z-index: 999;
+z-index: 10;
 color: #000000;
 display: block;
 }
@@ -418,11 +418,81 @@ height: 100vh;
 width: 100vw;
 }
 
+.laohu{
+background-image: linear-gradient(to bottom, #000000, #002c28,#00514b,#00ad9f);
+background-color: #ffffff;
+position: fixed;
+z-index: 15;
+height: 100vh;
+width: 100vw;
+display: flex;
+top: 0px;
+left: 0px;
+flex-direction: column;
+height: 100vh;
+overflow-y: auto;
+display: none;
+
+}
+
+.laotxtbox{
+margin-top: 50px;
+display: flex;
+justify-content: center;
+gap: 10px;
+}
+
+.laohutxt{
+background-color: #ffffff;
+width: 80px;
+height: 100px;
+}
+
+#dondo{
+position: fixed;
+z-index: 99;
+background-color: #ffffff;
+width: 85%;
+height: 500px;
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);
+overflow-y: auto;
+border-radius: 10px;
+}
+
+#dondo.ondondo{
+transform: translate(-50%,-50%) translateX(-100vw);
+}
+
+.dondotxt{
+margin: 10px 5px 10px 5px;
+}
 
 
 </style>
 </head>
 <body>
+
+<!--公告栏-->
+<div id="dondo">
+<h1>极搜已自杀
+</h1>
+<p class="dondotxt">极搜自杀了，这是简中万维网中最好搜索器，多年以来还没有一个搜索器能做到它的1/5，它的死是可悲的。
+</p>
+<p class="dondotxt">它死后，可能在往后一个月都没有任何搜索器能与它相比它更好，它有着约着400.3k名用户，悲哀，特此公告。
+</p>
+
+<h1>传奇落幕：股神巴菲特逝世</h1>
+<p class="dondotxt"><strong>美国当地时间12月1日（UTC-5）</strong>，伯克希尔·哈撒韦公司确认，传奇投资人巴菲特安详离世，享年96岁。</p>
+<p class="dondotxt">他留下了约1500亿美元的财富。其中99.5%将交由子女监管的慈善基金会打理。他生前最后曾警告，当前股市越来越像“赌场”，并给接班人留下了高达3770亿美元的现金储备。</p>
+
+<button id="buttnodondo">关闭公告栏
+</button>
+</div>
+<!--公告栏结束-->
+
+
 
 <!--身份校验-->
 <div class="heyan">
@@ -467,7 +537,7 @@ width: 100vw;
 </div>
 <div class="butta">猜卡牌
 </div>
-<div class="butta">阿里云DNS
+<div class="butta">未定义
 </div>
 </div>
 
@@ -488,7 +558,7 @@ width: 100vw;
 <div class="shandian">
 <button class="butthome2">返回主页
 </button>
-<div id="shanjc">6767
+<div id="shanjc">
 </div>
 
 <!--商品一-->
@@ -562,12 +632,33 @@ width: 100vw;
 </button>
 
 
+</div>
+<!--抽奖结束-->
 
+<!--大老虎-->
+<div class="laohu">
+
+<!--数显-->
+<div class="laotxtbox">
+<div class="laohutxt">
+</div>
+<div class="laohutxt">
+</div>
+<div class="laohutxt">
+</div>
+<div class="laohutxt">
+</div>
+</div>
+
+<!--jc币放入-->
+<form>
+<input class="input2" type="text" placeholder="请输入你想要投注的jc数量">
+
+</form>
 
 
 </div>
-
-
+<!--老虎结束-->
 
 
 <script>
@@ -609,6 +700,8 @@ let dentixin = document.getElementById("dentixin");
 let shanjc = document.getElementById("shanjc");
 let minpian = document.getElementById("minpian");
 let noming = document.getElementById("noming");
+let dondo = document.getElementById("dondo");
+let buttnodondo = document.getElementById("buttnodondo");
 
 let bali = 0
 let bali0 = "--"
@@ -637,6 +730,12 @@ gowhy.classList.remove("goi");
 buttnoy.addEventListener("click",()=>{
 duany();
 });
+
+//公告栏关闭
+buttnodondo.addEventListener("click",()=>{
+dondo.classList.add("ondondo");
+});
+
 
 
 
@@ -952,7 +1051,7 @@ butta3.onpointerup = function () {
 if (jisa01b >= 3) {
 clearInterval(timeb);
 jisa01b = 0;
-window.location.href = "https://www.alidns.com/";
+window.location.href ="https://space.bilibili.com/36081646";
 duany();
 } else {
 clearInterval(timeb);
