@@ -90,7 +90,7 @@ return new Response(JSON.stringify({
 };}catch (error) {
 return new Response(JSON.stringify({
 success: false,
-message: "服务器解析出错" + error.message;
+message: "服务器解析出错" + error.message
 }), { status: 500, headers: gohomel });
 }
 
