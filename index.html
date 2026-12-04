@@ -422,7 +422,7 @@ width: 100vw;
 background-image: linear-gradient(to bottom, #000000, #002c28,#00514b,#00ad9f);
 background-color: #ffffff;
 position: fixed;
-z-index: 15;
+z-index: 150;
 height: 100vh;
 width: 100vw;
 display: flex;
@@ -432,11 +432,15 @@ flex-direction: column;
 height: 100vh;
 overflow-y: auto;
 display: none;
-
 }
 
+.laohu.laohuyes{
+display: flex;
+}
+
+
 .laotxtbox{
-margin-top: 50px;
+margin-top: 5px;
 display: flex;
 justify-content: center;
 gap: 10px;
@@ -444,8 +448,11 @@ gap: 10px;
 
 .laohutxt{
 background-color: #ffffff;
-width: 80px;
-height: 100px;
+width: 100px;
+height: 130px;
+line-height: 130px;
+text-align: center;
+font-size:60px;
 }
 
 #dondo{
@@ -468,6 +475,67 @@ transform: translate(-50%,-50%) translateX(-100vw);
 .dondotxt{
 margin: 10px 5px 10px 5px;
 }
+
+#buttlojigo{
+margin-top: 15px;
+height: 40px;
+}
+
+.input2{
+margin-top: 15px;
+height: 30px;
+width:200px;
+}
+
+#laohuchan{
+width: 300px;
+height: 10px;
+background-color: #10f100;
+margin: auto;
+margin-top: 25px;
+margin-bottom: 0px;
+border-radius: 10px;
+box-shadow: 0 0 10px #10f100, 0 0 15px #10f100;
+transition: background-color 0.3s,box-shadow 0.3s;
+}
+
+#laohuchan.laohuchany{
+background-color: #f1e200;
+box-shadow: 0 0 15px #f1e200, 0 0 20px #f1e200;
+transition: background-color 0.3s,box-shadow 0.3s;
+}
+
+#laohuchan.gohouduan{
+background-color: #66ccff;
+box-shadow: 0 0 15px #66ccff, 0 0 20px #66ccff;
+transition: background-color 0.3s,box-shadow 0.3s;
+}
+
+#laojc{
+position: absolute;
+top: 0px;
+right: 0px;
+background-color: #ffffff;
+height: 20px;
+width: auto;
+padding-left: 5px;
+padding-right: 5px;
+font-size: 10px;
+z-index: 20;
+}
+
+#laosuji{
+color: #ffffff;
+}
+
+#laogohome{
+position: absolute;
+top: 0px;
+left: 0px;
+z-index: 20;
+}
+
+
 
 
 </style>
@@ -638,24 +706,34 @@ margin: 10px 5px 10px 5px;
 <!--大老虎-->
 <div class="laohu">
 
+<!--jc币数量-->
+<button id="laogohome">返回主页
+</button>
+
+<div id="laojc">68
+</div>
+
+<div id="laohuchan">
+</div>
+
 <!--数显-->
 <div class="laotxtbox">
-<div class="laohutxt">
+<div class="laohutxt">7
 </div>
-<div class="laohutxt">
+<div class="laohutxt">7
 </div>
-<div class="laohutxt">
-</div>
-<div class="laohutxt">
+<div class="laohutxt">🍎
 </div>
 </div>
 
 <!--jc币放入-->
-<form>
+<div>
 <input class="input2" type="text" placeholder="请输入你想要投注的jc数量">
-
-</form>
-
+</div>
+<span id="laosuji">
+</span>
+<button id="buttlojigo">开始
+</button>
 
 </div>
 <!--老虎结束-->
@@ -669,6 +747,7 @@ let shandian = document.getElementsByClassName("shandian")[0];
 let buttnoy = document.getElementsByClassName("buttnoy")[0];
 let butthome2 = document.getElementsByClassName("butthome2")[0];
 let inputgo = document.getElementsByClassName("inputgo")[0];
+let input2 = document.getElementsByClassName("input2")[0];
 let qianab = document.getElementsByClassName("qianab")[0];
 let shanbutt = document.getElementsByClassName("shanbutt")[0];
 let buttjia = document.getElementsByClassName("butt2")[0];
@@ -682,11 +761,15 @@ let mingimg = document.getElementsByClassName("mingimg")[0];
 let buttkaisi = document.getElementsByClassName("buttkaisi")[0];
 let kapian1 = document.getElementsByClassName("kapian")[0];
 let butta1 = document.getElementsByClassName("butta")[0];
+let laohutxt1 = document.getElementsByClassName("laohutxt")[0];
+let laohutxt2 = document.getElementsByClassName("laohutxt")[1];
+let laohutxt3 = document.getElementsByClassName("laohutxt")[2];
 let butta2 = document.getElementsByClassName("butta")[1];
 let butta3 = document.getElementsByClassName("butta")[2];
 let kapian2 = document.getElementsByClassName("kapian")[1];
 let kapian3 = document.getElementsByClassName("kapian")[2];
 let kapian4 = document.getElementsByClassName("kapian")[3];
+let laohu = document.getElementsByClassName("laohu")[0];
 
   
   
@@ -701,7 +784,11 @@ let shanjc = document.getElementById("shanjc");
 let minpian = document.getElementById("minpian");
 let noming = document.getElementById("noming");
 let dondo = document.getElementById("dondo");
+let buttlojigo = document.getElementById("buttlojigo");
 let buttnodondo = document.getElementById("buttnodondo");
+let laosuji = document.getElementById("laosuji");
+let laojc = document.getElementById("laojc");
+let laogohome = document.getElementById("laogohome");
 
 let bali = 0
 let bali0 = "--"
@@ -710,7 +797,11 @@ let jcbisu = "100"
 let kapianp = 0
 let jisa01b = 0
 let timeb = null
-
+let laohuva = null
+let uselao = null
+let uselaosu = null
+  
+  
 //身份识别码
 let onlyma = null;
 
@@ -787,7 +878,11 @@ duany();
 lllpian.classList.toggle("nolll")
 }
 
-
+//退出大老虎
+laogohome.addEventListener("click",()=>{
+duany();
+laohu.classList.remove("laohuyes");
+});
 
 
 //打开商店
@@ -1015,7 +1110,7 @@ butta1.onpointerup = function () {
 if (jisa01b >= 3) {
 clearInterval(timeb);
 jisa01b = 0;
-window.location.href="https://space.bilibili.com/36081646";
+laohu.classList.add("laohuyes");
 } else {
 clearInterval(timeb);
 jisa01b = 0;
@@ -1057,6 +1152,176 @@ duany();
 clearInterval(timeb);
 jisa01b = 0;
 };}
+
+
+//老虎机
+//先搞出jc币
+laojc.innerHTML = jcbi + jcbisu;
+buttlojigo.addEventListener("click",()=>{
+//表
+let laodio = null
+
+laodio = {
+0 : "🍔",
+1 : "🍎",
+2 : "🍋",
+3 : "🍥",
+4 : "7",
+5 : "🐧",
+6 : "6",
+7 : "💣"
+}
+  
+//变量定义区
+let uselao = input2.value.trim();
+uselaosu = Number(uselao);
+let jcsu = Number(jcbisu);
+const laosujib = "s";
+let laojiben = 0;
+let laobali = 0;
+let laoniyes = false;
+
+
+let timelao = null
+let r1 = null
+let r2 = null
+let r3 = null
+
+//随机转盘时间
+let jitime = null
+jitime = 2000 + Math.floor(Math.random()*2500);
+let ping = null
+let laohujo = null
+
+//用户jc币输入校验  
+if (uselao == "") {
+alert("请输入投注的jc币数量");
+return;
+}
+if (isNaN(uselaosu)) {
+alert("请输入纯数字");
+return
+}
+if (uselaosu <= 0) {
+alert("投注数需大于零");
+return
+}
+if (uselaosu > jcsu) {
+alert("你投注的jc币大于你拥有的jc币数量");
+return
+}
+//不让点
+buttlojigo.disabled = true;
+
+//提示条变色准备滚动
+laohuchan.classList.add("laohuchany");
+
+//开始滚动动画
+laohujo = setInterval(function () {
+r1 = laodio[Math.floor(Math.random()*8)];
+r2 = laodio[Math.floor(Math.random()*8)];
+r3 = laodio[Math.floor(Math.random()*8)];
+laohutxt1.innerText = r1;
+laohutxt2.innerText = r2;
+laohutxt3.innerText = r3;
+laojiben = laojiben+0.1;
+laosuji.innerText = laojiben.toFixed(1) + laosujib;
+},100);
+
+setTimeout(()=>{
+clearInterval(laohujo);
+laosuji.innerText = "";
+laohuchan.classList.remove("laohuchany");
+let laohutxta = laohutxt1.innerHTML;
+let laohutxtb = laohutxt2.innerHTML;
+let laohutxtc = laohutxt3.innerHTML;
+
+
+//验证
+if (laohutxta === "💣"&&laohutxtb === "💣"||laohutxtb === "💣"&&laohutxtc === "💣") {
+laobali = -3;
+jcbisu = jcbisu - uselaosu;
+} else if (laohutxta == 7&&laohutxtb == 7&&laohutxtc == 7) {
+laobali = 30;
+} else if (laohutxta === laohutxtb && laohutxta === laohutxtc) {
+laobali = 10;
+} else if  (laohutxta == laohutxtb || laohutxta == laohutxtc || laohutxtb == laohutxtc) {
+laobali = 5;
+} else {
+laobali = -2;
+jcbisu = jcbisu - uselaosu;
+};
+
+jcbisu = Number(jcbisu);
+jcbisu = jcbisu + (uselaosu * laobali);
+
+//网络验证  
+if (onlyma) {
+let benshi = 0;
+let timelaom = null;
+
+//灯变蓝
+laohuchan.classList.add("gohouduan");
+
+//ping
+ping = setInterval(()=>{
+benshi = benshi + 0.05;
+laosuji.innerText = "正在对jc币进行校验中已用时:" + benshi + "ms";
+},50)
+
+fetch("https://gegeme.luo712.top/denlu",{
+method:"POST",
+headers:{"Content-Type": "application/json"},
+body:JSON.stringify({
+whyhomea : "laohujijc",
+code : onlyma,
+laobalijs : laobali,
+usertou : uselaosu,
+newjc : jcbisu
+})  
+})
+.then(err => err.json())
+.then(data => {
+let coden = data.code;
+let newjc = data.newjchtml;
+let newojca = data.newojca;
+jcbisu = Number(data.jaijcv);
+clearInterval(ping);
+laosuji.innerHTML = "";
+laohuchan.classList.remove("gohouduan");
+laojc.innerHTML = jcbi + jcbisu;
+
+if (newjc > 0) {
+alert("恭喜获得" + newjc + "jc币")  
+} else {
+alert("失败了扣了" + Math.abs(newjc) + "jc币")  
+}
+
+
+})
+.catch(ek => {
+alert("校验失败，请检查网络或稍后重试");
+buttlojigo.disabled = false;
+clearInterval(ping);
+})
+}
+
+if (!onlyma) {
+ //更新jc币(老虎机的jc币是由后端计算的)
+laojc.innerHTML = jcbi + jcbisu;
+buttlojigo.disabled = false; 
+}
+
+
+if (jcbisu <= 0) {
+setTimeout(()=>{
+alert("你的饺子全都下完了(请重启游戏，重新开始或向管理员重置jc币)")
+},1000)  
+}
+},jitime);
+
+})
+
 
 
   
