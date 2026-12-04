@@ -21,7 +21,7 @@ try{
 //查更jc币
 let body = await x.json();
 //用户信息登录
-let useweb = body.xioyima;
+let useweb = body.xioyima || body.code;
 //用户信息
 let user = await env.GEJ.prepare("SELECT * FROM users WHERE code = ?").bind(useweb).first();
 
@@ -90,7 +90,7 @@ return new Response(JSON.stringify({
 };}catch (error) {
 return new Response(JSON.stringify({
 success: false,
-message: "服务器解析出错"
+message: "服务器解析出错" + error.message;
 }), { status: 500, headers: gohomel });
 }
 
